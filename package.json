@@ -1,0 +1,140 @@
+{
+  "name": "@periodic/vanadium",
+  "version": "1.0.0",
+  "description": "Deterministic idempotency and distributed lock engine for backend systems",
+  "keywords": [
+    "idempotency",
+    "distributed-lock",
+    "deduplication",
+    "webhook",
+    "payment",
+    "race-condition",
+    "exactly-once",
+    "distributed-systems",
+    "backend",
+    "typescript"
+  ],
+  "homepage": "https://github.com/udaythakur7469/periodic-vanadium#readme",
+  "bugs": {
+    "url": "https://github.com/udaythakur7469/periodic-vanadium/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/udaythakur7469/periodic-vanadium.git"
+  },
+  "license": "MIT",
+  "author": "Uday Thakur <udaythakurwork@gmail.com>",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js",
+      "types": "./dist/types/index.d.ts"
+    },
+    "./adapters/redis": {
+      "import": "./dist/esm/adapters/redis/index.js",
+      "require": "./dist/cjs/adapters/redis/index.js",
+      "types": "./dist/types/adapters/redis/index.d.ts"
+    },
+    "./adapters/postgres": {
+      "import": "./dist/esm/adapters/postgres/index.js",
+      "require": "./dist/cjs/adapters/postgres/index.js",
+      "types": "./dist/types/adapters/postgres/index.d.ts"
+    },
+    "./adapters/mongodb": {
+      "import": "./dist/esm/adapters/mongodb/index.js",
+      "require": "./dist/cjs/adapters/mongodb/index.js",
+      "types": "./dist/types/adapters/mongodb/index.d.ts"
+    },
+    "./adapters/mongoose": {
+      "import": "./dist/esm/adapters/mongoose/index.js",
+      "require": "./dist/cjs/adapters/mongoose/index.js",
+      "types": "./dist/types/adapters/mongoose/index.d.ts"
+    },
+    "./adapters/prisma": {
+      "import": "./dist/esm/adapters/prisma/index.js",
+      "require": "./dist/cjs/adapters/prisma/index.js",
+      "types": "./dist/types/adapters/prisma/index.d.ts"
+    },
+    "./http/express": {
+      "import": "./dist/esm/http/express.js",
+      "require": "./dist/cjs/http/express.js",
+      "types": "./dist/types/http/express.d.ts"
+    },
+    "./http/fastify": {
+      "import": "./dist/esm/http/fastify.js",
+      "require": "./dist/cjs/http/fastify.js",
+      "types": "./dist/types/http/fastify.d.ts"
+    }
+  },
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/types/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "npm run build:esm && npm run build:cjs && npm run build:types",
+    "build:esm": "tsc -p tsconfig.esm.json",
+    "build:cjs": "tsc -p tsconfig.cjs.json",
+    "build:types": "tsc -p tsconfig.types.json",
+    "clean": "rm -rf dist",
+    "prebuild": "npm run clean",
+    "test": "jest --coverage",
+    "test:ci": "jest --coverage --ci --forceExit",
+    "lint": "eslint src --ext .ts",
+    "lint:fix": "eslint src --ext .ts --fix",
+    "format": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\"",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run format && npm run build && npm run test:ci"
+  },
+  "peerDependencies": {
+    "@opentelemetry/api": ">=1.0.0",
+    "@prisma/client": ">=5.0.0",
+    "mongodb": ">=5.0.0",
+    "mongoose": ">=7.0.0",
+    "pg": ">=8.0.0",
+    "redis": ">=4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "redis": {
+      "optional": true
+    },
+    "pg": {
+      "optional": true
+    },
+    "mongodb": {
+      "optional": true
+    },
+    "mongoose": {
+      "optional": true
+    },
+    "@prisma/client": {
+      "optional": true
+    },
+    "@opentelemetry/api": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.12",
+    "@types/node": "^20.12.7",
+    "@types/pg": "^8.11.5",
+    "@typescript-eslint/eslint-plugin": "^7.7.1",
+    "@typescript-eslint/parser": "^7.7.1",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-prettier": "^5.1.2",
+    "jest": "^29.7.0",
+    "prettier": "^3.2.5",
+    "ts-jest": "^29.1.2",
+    "typescript": "^5.4.5"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "sideEffects": false
+}

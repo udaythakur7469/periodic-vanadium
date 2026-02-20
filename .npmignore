@@ -1,0 +1,15 @@
+src/
+tests/
+examples/
+coverage/
+.github/
+*.log
+.DS_Store
+.env
+*.tsbuildinfo
+tsconfig*.json
+jest.config.js
+.eslintrc.js
+.prettierrc
+SETUP.md
+FOLDER_STRUCTURE.md
